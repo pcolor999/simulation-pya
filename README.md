@@ -1,7 +1,8 @@
 # simulation-pya
 
 Generate a CSV dataset of three simulated stocks over 200 days, each with a
-different daily limit up / limit down (1%, 3%, and 7%), plus an SVG chart.
+different daily limit up / limit down (1%, 3%, and 7%), all starting at the
+same price, plus an SVG chart.
 
 ## Usage
 
