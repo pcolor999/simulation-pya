@@ -4,7 +4,7 @@
 import argparse
 import csv
 import random
-from datetime import date, timedelta
+from datetime import date, datetime, timedelta
 
 STOCKS = [
     {"ticker": "LOW1", "name": "Low Volatility", "limit": 0.01, "price": 100.0},
@@ -83,6 +83,36 @@ def generate(output, days=200, seed=None, start_date=None):
     return rows
 
 
+def plot(rows, output):
+    import matplotlib
+
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+
+    series = {}
+    for row in rows:
+        series.setdefault(row["ticker"], []).append(row)
+
+    fig, ax = plt.subplots(figsize=(12, 6))
+    for ticker, stock_rows in series.items():
+        dates = [datetime.fromisoformat(row["date"]) for row in stock_rows]
+        closes = [row["close"] for row in stock_rows]
+        limit = stock_rows[0]["limit_pct"]
+        ax.plot(dates, closes, label=f"{ticker} (limit +/-{limit:g}%)", linewidth=1.5)
+
+    ax.set_title("Simulated Stock Prices with Daily Price Limits")
+    ax.set_xlabel("Date")
+    ax.set_ylabel("Close Price")
+    ax.grid(True, alpha=0.3)
+    ax.legend()
+    fig.autofmt_xdate()
+    fig.tight_layout()
+    fig.savefig(output, format="svg")
+    plt.close(fig)
+
+    return output
+
+
 def main():
     parser = argparse.ArgumentParser(
         description="Generate a CSV dataset of three stocks with daily price limits."
@@ -100,10 +130,23 @@ def main():
         default=None,
         help="first date in YYYY-MM-DD format (default: today)",
     )
+    parser.add_argument(
+        "-p",
+        "--plot",
+        default="stock_chart.svg",
+        help="output SVG chart file",
+    )
+    parser.add_argument(
+        "--no-plot", action="store_true", help="skip generating the SVG chart"
+    )
     args = parser.parse_args()
 
     rows = generate(args.output, args.days, args.seed, args.start_date)
     print(f"Wrote {len(rows)} rows to {args.output}")
+
+    if not args.no_plot:
+        plot(rows, args.plot)
+        print(f"Wrote chart to {args.plot}")
 
 
 if __name__ == "__main__":
