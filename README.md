@@ -13,3 +13,16 @@ python stock_simulation.py --seed 42 --start-date 2026-01-01
 
 This writes `stock_data.csv` and `stock_chart.svg`. Use `--no-plot` to skip the
 chart, or `--plot path.svg` to choose a different chart path.
+
+## Animated timeline
+
+`stock_animation.py` reads `stock_data.csv` and renders an animated SVG where
+each stock's price line is drawn over time, a marker travels along every series,
+and a playhead sweeps the shared date axis.
+
+```bash
+python stock_animation.py
+```
+
+This writes `stock_animation.svg`. Use `--input`, `--output`, or `--duration` to
+customise the source, destination, and loop length (seconds).
