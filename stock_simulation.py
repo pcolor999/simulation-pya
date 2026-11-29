@@ -8,8 +8,8 @@ from datetime import date, datetime, timedelta
 
 STOCKS = [
     {"ticker": "LOW1", "name": "Low Volatility", "limit": 0.01, "price": 100.0},
-    {"ticker": "MID3", "name": "Medium Volatility", "limit": 0.03, "price": 50.0},
-    {"ticker": "HIGH7", "name": "High Volatility", "limit": 0.07, "price": 25.0},
+    {"ticker": "MID3", "name": "Medium Volatility", "limit": 0.03, "price": 100.0},
+    {"ticker": "HIGH7", "name": "High Volatility", "limit": 0.07, "price": 100.0},
 ]
 
 FIELDS = [
@@ -36,7 +36,10 @@ def simulate_stock(stock, days, start_date, rng):
         gap = rng.uniform(-limit / 2, limit / 2)
         open_price = prev_close * (1 + gap)
 
-        change = rng.uniform(-limit, limit)
+        if day == 0:
+            change = 0.0
+        else:
+            change = rng.uniform(-limit, limit)
         close_price = prev_close * (1 + change)
 
         high_price = max(open_price, close_price) * (1 + rng.uniform(0, limit / 2))
