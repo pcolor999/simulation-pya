@@ -19,6 +19,7 @@ jobs:
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
         with:
+          harness: openclaw
           model: anthropic/claude-sonnet-5-5
           allow_bash: |
             npm test*
