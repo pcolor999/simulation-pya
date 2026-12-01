@@ -21,7 +21,7 @@ jobs:
         with:
           harness: openclaw
           harness-version: latest
-          model: groq/qwen/qwen3.8-27b
+          model: groq/openai/gpt-oss-120b
           allow_bash: |
             npm test*
             npm run lint*
