@@ -15,6 +15,13 @@ jobs:
       actions: read          # find the saved conversation (session)
     steps:
       - uses: actions/checkout@v7
+      - name: Verify Groq models available to this key
+        run: |
+          curl -fsS https://api.groq.com/openai/v1/models \
+            -H "Authorization: Bearer $GROQ_API_KEY" \
+            | jq -r '.data[].id'
+        env:
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
       - uses: maxgfr/harness-action@v2
         env:
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
