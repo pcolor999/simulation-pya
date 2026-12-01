@@ -27,7 +27,7 @@ jobs:
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
         with:
           harness: openclaw
-          harness-version: latest
+          harness_version: latest
           model: groq/openai/gpt-oss-120b
           allow_bash: |
             npm test*
