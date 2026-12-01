@@ -15,17 +15,12 @@ jobs:
       actions: read          # find the saved conversation (session)
     steps:
       - uses: actions/checkout@v7
-
-      - name: Refresh OpenClaw model catalog
-        run: |
-          npx openclaw models list --refresh --provider groq
-        env:
-          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
       - uses: maxgfr/harness-action@v2
         env:
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
         with:
           harness: openclaw
+          harness-version: latest
           model: groq/qwen/qwen3.8-27b
           allow_bash: |
             npm test*
