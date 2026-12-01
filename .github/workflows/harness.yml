@@ -7,9 +7,6 @@ on:
 
 jobs:
   harness:
-    if: |
-      contains(github.event.comment.body, ' /harness') ||
-      startsWith(github.event.comment.body, '/harness')
     runs-on: ubuntu-latest
     permissions:
       contents: write        # push branches / commits
